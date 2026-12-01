@@ -5,7 +5,7 @@ import { ArrowRight, BadgeCheck, Check, ChevronDown, ChevronLeft, ChevronRight, 
 import { site, whatsappLink } from "@/data/site";
 
 type SiteMedia = { id: string; title: string; section: string; public_url: string };
-type Tab = "imovel" | "condicoes" | "sobre";
+type Tab = "imovel" | "condicoes" | "sobre" | "tour";
 
 const messages = {
   geral: "Olá, Diego! Acessei seu cartão digital e gostaria de conversar.",
@@ -37,6 +37,8 @@ export default function HomePage() {
   const portrait = imageFor("portrait") || imageFor("hero");
   const cover = imageFor("property_cover");
   const galleryImages = media.filter((item) => item.section === "property_gallery");
+  const tourVideo = media.find((item) => item.section === "tour_video");
+  const tourRooms = media.filter((item) => item.section === "tour_room");
   const toggle = (key: string) => setExpanded((current) => current === key ? null : key);
 
   async function share() {
@@ -105,6 +107,7 @@ export default function HomePage() {
           <button className={tab === "imovel" ? "active" : ""} onClick={() => setTab("imovel")}><Home size={16} /> Imóvel</button>
           <button className={tab === "condicoes" ? "active" : ""} onClick={() => setTab("condicoes")}><BadgeCheck size={16} /> Condições</button>
           <button className={tab === "sobre" ? "active" : ""} onClick={() => setTab("sobre")}><UserRound size={16} /> Corretor</button>
+          <button className={tab === "tour" ? "active" : ""} onClick={() => setTab("tour")}><Home size={16} /> Tour</button>
         </nav>
 
         <section className="app-tab-content">
@@ -135,6 +138,21 @@ export default function HomePage() {
             <div className="app-agency"><ShieldCheck size={18} /><span><strong>{site.agency}</strong><small>CRECI {site.agencyCreci}</small></span></div>
             <WhatsApp message={messages.geral} className="app-primary-action app-wide-action"><MessageCircle size={17} /> Conversar com Diego</WhatsApp>
           </>}
+          {tab === "tour" && <>
+            <div className="app-content-heading"><div><span className="app-muted-label">VISITA VIRTUAL GUIADA</span><h3>Explore cada ambiente</h3></div><span className="app-count">04 / 04</span></div>
+            <p className="app-description">Conheça o imóvel por vídeos e fotos reais feitos no local. Assista à visita guiada e explore os ambientes com calma.</p>
+            {tourVideo ? <div className="app-tour-video-wrap">
+              <video className="app-tour-video" controls playsInline preload="metadata" poster={cover || undefined}>
+                <source src={tourVideo.public_url} />
+                Seu navegador não conseguiu reproduzir este vídeo.
+              </video>
+              <div className="app-tour-video-caption"><strong>{tourVideo.title}</strong><span>Vídeo de visita guiada</span></div>
+            </div> : <div className="app-tour-empty"><div className="app-tour-empty-icon"><Home size={25}/></div><strong>Visita guiada em preparação</strong><span>Em breve você poderá assistir a um vídeo mostrando os ambientes deste imóvel.</span></div>}
+            <div className="app-tour-rooms-heading"><strong>Conheça os cômodos</strong><span>{tourRooms.length} ambiente(s)</span></div>
+            {tourRooms.length ? <div className="app-tour-rooms">{tourRooms.map((item, i) => <button key={item.id} onClick={() => setGallery(galleryImages.length + i)}><img src={item.public_url} alt={item.title}/><span>{item.title}</span></button>)}</div> : <p className="app-tour-hint">As fotos de cada ambiente aparecerão aqui quando forem adicionadas pelo painel.</p>}
+            <div className="app-tour-note"><ShieldCheck size={16}/><span>Imagens ilustram o imóvel anunciado e podem não representar todos os detalhes de acabamento. Confirme as condições na visita presencial.</span></div>
+            <WhatsApp message={messages.visita} className="app-primary-action app-wide-action"><MessageCircle size={17}/> Quero conhecer pessoalmente</WhatsApp>
+          </>}
         </section>
 
         <footer className="app-footer"><span>DS · {site.name}</span><span>Informações sujeitas à confirmação.</span></footer>
@@ -142,7 +160,7 @@ export default function HomePage() {
 
       <div className="app-bottom-bar"><WhatsApp message={messages.visita} className="app-bottom-button"><MessageCircle size={18} /> Agendar visita <ArrowRight size={17} /></WhatsApp></div>
 
-      {gallery !== null && galleryImages[gallery] && <div className="app-gallery-modal" role="dialog" aria-modal="true" aria-label="Foto do imóvel"><button className="app-gallery-close" onClick={() => setGallery(null)} aria-label="Fechar"><X /></button><button onClick={() => setGallery((gallery + galleryImages.length - 1) % galleryImages.length)} aria-label="Foto anterior"><ChevronLeft /></button><img src={galleryImages[gallery].public_url} alt={galleryImages[gallery].title} /><button onClick={() => setGallery((gallery + 1) % galleryImages.length)} aria-label="Próxima foto"><ChevronRight /></button></div>}
+      {gallery !== null && [...galleryImages, ...tourRooms][gallery] && <div className="app-gallery-modal" role="dialog" aria-modal="true" aria-label="Foto do imóvel"><button className="app-gallery-close" onClick={() => setGallery(null)} aria-label="Fechar"><X /></button><button onClick={() => setGallery((gallery + galleryImages.length + tourRooms.length - 1) % (galleryImages.length + tourRooms.length))} aria-label="Foto anterior"><ChevronLeft /></button><img src={[...galleryImages, ...tourRooms][gallery].public_url} alt={[...galleryImages, ...tourRooms][gallery].title} /><button onClick={() => setGallery((gallery + 1) % (galleryImages.length + tourRooms.length))} aria-label="Próxima foto"><ChevronRight /></button></div>}
     </main>
   );
 }
