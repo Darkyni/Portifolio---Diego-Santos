@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { ImagePlus, Trash2, Eye, EyeOff, LoaderCircle, UploadCloud } from "lucide-react";
+import { ImagePlus, Trash2, Eye, EyeOff, LoaderCircle, UploadCloud, Video } from "lucide-react";
 
 type Media = { id: string; title: string; section: string; path: string; public_url: string; published: boolean; sort_order: number; created_at: string };
 const sections = [
@@ -11,10 +11,14 @@ const sections = [
   { value: "property_cover", label: "Capa do imóvel" },
   { value: "property_gallery", label: "Galeria do imóvel" },
   { value: "about", label: "Sobre mim" },
-  { value: "logo", label: "Logotipo" }
+  { value: "logo", label: "Logotipo" },
+  { value: "tour_video", label: "Vídeo de visita guiada (MP4/WEBM/MOV)" },
+  { value: "tour_room", label: "Foto de um cômodo do tour" }
 ];
-const MAX_BYTES = 8 * 1024 * 1024;
-const allowed = ["image/jpeg", "image/png", "image/webp"];
+const IMAGE_MAX_BYTES = 8 * 1024 * 1024;
+const VIDEO_MAX_BYTES = 50 * 1024 * 1024;
+const allowedImages = ["image/jpeg", "image/png", "image/webp"];
+const allowedVideos = ["video/mp4", "video/webm", "video/quicktime"];
 
 export default function AdminMediaManager({ initialMedia }: { initialMedia: Media[] }) {
   const [items, setItems] = useState(initialMedia);
@@ -29,10 +33,11 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
 
   async function upload() {
     if (!file) return setMessage("Escolha uma imagem antes de enviar.");
-    if (!allowed.includes(file.type)) return setMessage("Formato não permitido. Use JPG, PNG ou WEBP.");
-    if (file.size > MAX_BYTES) return setMessage("A imagem ultrapassa o limite de 8 MB.");
+    const isVideo = section === "tour_video";
+    if (isVideo ? !allowedVideos.includes(file.type) : !allowedImages.includes(file.type)) return setMessage(isVideo ? "Formato não permitido. Use MP4, WEBM ou MOV." : "Formato não permitido. Use JPG, PNG ou WEBP.");
+    if (file.size > (isVideo ? VIDEO_MAX_BYTES : IMAGE_MAX_BYTES)) return setMessage(isVideo ? "O vídeo ultrapassa o limite de 50 MB. Reduza a resolução ou comprima o arquivo." : "A imagem ultrapassa o limite de 8 MB.");
     setBusy(true); setMessage("");
-    const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+    const extension = file.type === "image/jpeg" ? "jpg" : file.type === "video/quicktime" ? "mov" : file.type.split("/")[1];
     const path = section + "/" + crypto.randomUUID() + "." + extension;
     const { error: uploadError } = await supabase.storage.from("site-media").upload(path, file, { contentType: file.type, cacheControl: "31536000", upsert: false });
     if (uploadError) { setMessage("Falha no envio: " + uploadError.message); setBusy(false); return; }
@@ -71,7 +76,7 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
 
   return <div className="media-manager">
     <section className="upload-panel">
-      <div className="upload-heading"><ImagePlus/><div><h2>Adicionar fotografia</h2><p>JPG, PNG ou WEBP · até 8 MB por imagem</p></div></div>
+      <div className="upload-heading">{section === "tour_video" ? <Video/> : <ImagePlus/>}<div><h2>{section === "tour_video" ? "Adicionar vídeo da visita" : "Adicionar fotografia"}</h2><p>Fotos: JPG/PNG/WEBP até 8 MB · Vídeos: MP4/WEBM/MOV até 50 MB</p></div></div>
       <div className="upload-fields">
         <label>Onde a imagem será usada<select value={section} onChange={e => setSection(e.target.value)}>{sections.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></label>
         <label>Nome ou legenda<input value={title} onChange={e => setTitle(e.target.value)} placeholder="Ex.: Fachada principal"/></label>
@@ -87,6 +92,6 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
       <div className="media-card-info"><strong>{item.title}</strong><span>{sections.find(s => s.value === item.section)?.label || item.section}</span><small>{item.published ? "Publicado" : "Oculto"}</small></div>
       <div className="media-card-actions"><button onClick={() => toggle(item)} title={item.published ? "Ocultar" : "Publicar"}>{item.published ? <EyeOff/> : <Eye/>}<span className="sr-only">{item.published ? "Ocultar" : "Publicar"}</span></button><button onClick={() => remove(item)} title="Excluir"><Trash2/><span className="sr-only">Excluir</span></button></div>
     </article>)}</div>}
-    <p className="admin-storage-note">As imagens ficam armazenadas no Supabase Storage. No plano gratuito há limite de espaço e tráfego; otimize as fotos antes do envio.</p>
+    <p className="admin-storage-note">Fotos e vídeos ficam no Supabase Storage. Para manter o cartão rápido, prefira vídeos curtos em MP4/H.264, resolução 720p e até 50 MB. O plano gratuito tem limites de armazenamento e tráfego.</p>
   </div>;
 }
