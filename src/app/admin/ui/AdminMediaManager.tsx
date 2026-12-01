@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { ImagePlus, Trash2, Eye, EyeOff, LoaderCircle, UploadCloud } from "lucide-react";
 
@@ -23,6 +23,8 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [preview, setPreview] = useState("");
+  useEffect(() => { if (!file) { setPreview(""); return; } const objectUrl = URL.createObjectURL(file); setPreview(objectUrl); return () => URL.revokeObjectURL(objectUrl); }, [file]);
   const supabase = useMemo(() => createClient(), []);
 
   async function upload() {
@@ -74,7 +76,7 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
         <label>Onde a imagem será usada<select value={section} onChange={e => setSection(e.target.value)}>{sections.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></label>
         <label>Nome ou legenda<input value={title} onChange={e => setTitle(e.target.value)} placeholder="Ex.: Fachada principal"/></label>
         <label className="file-picker">Selecionar imagem<input id="media-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setFile(e.target.files?.[0] || null)}/><span>{file ? file.name : "Escolher arquivo do dispositivo"}</span></label>
-        <button onClick={upload} disabled={busy || !file}>{busy ? <LoaderCircle className="spin"/> : <UploadCloud/>}{busy ? "Enviando..." : "Enviar e publicar"}</button>
+        {preview && <div className="upload-preview"><img src={preview} alt="Prévia da fotografia selecionada"/><span>Prévia antes de publicar</span></div>}<button onClick={upload} disabled={busy || !file}>{busy ? <LoaderCircle className="spin"/> : <UploadCloud/>}{busy ? "Enviando..." : "Enviar e publicar"}</button>
       </div>
       {message && <p className="admin-feedback" role="status">{message}</p>}
     </section>
