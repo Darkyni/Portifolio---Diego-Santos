@@ -22,7 +22,8 @@ function WhatsApp({ message, children, className = "" }: { message: string; chil
 export default function HomePage() {
   const [media, setMedia] = useState<SiteMedia[]>([]);
   const [tab, setTab] = useState<Tab>("imovel");
-  const [expanded, setExpanded] = useState<string | null>("detalhes");
+  const [expanded, setExpanded] = useState<string | null>("galeria");
+  const [tourMuted, setTourMuted] = useState(true);
   const [gallery, setGallery] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -112,7 +113,7 @@ export default function HomePage() {
             <p className="app-description">{site.property.description}</p>
             <button className={"app-accordion " + (expanded === "detalhes" ? "open" : "")} onClick={() => toggle("detalhes")} aria-expanded={expanded === "detalhes"}><span><Home size={17} /> O que o imóvel oferece</span><ChevronDown size={18} /></button>
             {expanded === "detalhes" && <div className="app-accordion-body"><div className="app-feature-list">{site.property.features.map((feature) => <span key={feature}><Check size={15} /> {feature}</span>)}</div><p><MapPin size={15} /> {site.property.distance}</p></div>}
-            <button className={"app-accordion " + (expanded === "galeria" ? "open" : "")} onClick={() => toggle("galeria")} aria-expanded={expanded === "galeria"}><span><Share2 size={17} /> Fotos do empreendimento</span><ChevronDown size={18} /></button>
+            <button className={"app-accordion " + (expanded === "galeria" ? "open" : "")} onClick={() => toggle("galeria")} aria-expanded={expanded === "galeria"}><span><Share2 size={17} /> Fotos do empreendimento ({galleryImages.length})</span><ChevronDown size={18} /></button>
             {expanded === "galeria" && <div className="app-accordion-body"><div className="app-gallery">{galleryImages.length ? galleryImages.map((item, i) => <button key={item.id} onClick={() => setGallery(i)}><img src={item.public_url} alt={item.title} /><span>{item.title}</span></button>) : <p>As fotos reais serão adicionadas aqui em breve.</p>}</div></div>}
           </>}
           {tab === "condicoes" && <>
@@ -147,7 +148,8 @@ export default function HomePage() {
             <div className="app-content-heading"><div><span className="app-muted-label">VISITA VIRTUAL GUIADA</span><h3>Explore cada ambiente</h3></div><span className="app-count">04 / 04</span></div>
             <p className="app-description">Conheça o imóvel por vídeos e fotos reais feitos no local. Assista à visita guiada e explore os ambientes com calma.</p>
             {tourVideo ? <div className="app-tour-video-wrap">
-              <video className="app-tour-video" controls playsInline preload="metadata" poster={cover || undefined}>
+              <div className="app-tour-sound-row"><span>{tourMuted ? "Vídeo inicia sem som" : "Som ativado"}</span><button type="button" onClick={() => setTourMuted(value => !value)} aria-pressed={!tourMuted}>{tourMuted ? "Ativar som" : "Desativar som"}</button></div>
+              <video className="app-tour-video" controls playsInline preload="metadata" muted={tourMuted} poster={cover || undefined}>
                 <source src={tourVideo.public_url} />
                 Seu navegador não conseguiu reproduzir este vídeo.
               </video>
