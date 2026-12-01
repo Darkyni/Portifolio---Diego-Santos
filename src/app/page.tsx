@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowRight, BadgeCheck, BedDouble, CarFront, Check, ChevronLeft, ChevronRight, Copy, Droplets, Instagram, MapPin, Menu, MessageCircle, Share2, ShieldCheck, Sparkles, X } from "lucide-react";
+import { ArrowDown, ArrowRight, BadgeCheck, Check, ChevronLeft, ChevronRight, Instagram, MapPin, Menu, MessageCircle, Share2, ShieldCheck, X } from "lucide-react";
 import { site, whatsappLink } from "@/data/site";
 
 const wa = (message: string) => whatsappLink(message);
