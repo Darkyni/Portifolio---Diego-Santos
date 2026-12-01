@@ -91,7 +91,6 @@ export default function HomePage() {
           </div>
           <div className="app-property-heading">
             <div><span className="app-muted-label">SURUBIM · PERNAMBUCO</span><h2>{site.property.title}</h2></div>
-            <div className="app-price"><strong>{site.property.price}</strong><small>valor de referência</small></div>
           </div>
           <div className="app-mini-features">
             <span><Home size={14} /> 2 quartos</span>
