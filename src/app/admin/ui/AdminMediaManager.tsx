@@ -67,7 +67,10 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
     if (file.size > (isVideo ? VIDEO_MAX_BYTES : IMAGE_MAX_BYTES)) return setMessage(isVideo ? "O projeto está no plano gratuito do Supabase, que limita cada arquivo a 50 MB. Para enviar vídeos maiores, será necessário atualizar o plano e o limite global do Storage." : "A imagem ultrapassa o limite de 8 MB.");
     setBusy(true); setMessage(""); setProgress(0);
     const extension = file.type === "image/jpeg" ? "jpg" : file.type === "video/quicktime" ? "mov" : file.type.split("/")[1];
-    const path = section + "/" + crypto.randomUUID() + "." + extension;
+    const resumableKey = isVideo ? "site-media-video:" + file.name + ":" + file.size + ":" + file.lastModified : "";
+    const savedPath = isVideo ? sessionStorage.getItem(resumableKey) : null;
+    const path = savedPath || section + "/" + crypto.randomUUID() + "." + extension;
+    if (isVideo) sessionStorage.setItem(resumableKey, path);
     try {
       if (isVideo && file.size > 6 * 1024 * 1024) {
         await uploadVideoResumable(path, file);
@@ -92,6 +95,7 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
       setMessage("A imagem foi enviada, mas não foi cadastrada: " + error.message);
     } else {
       setItems(current => [data as Media, ...current]);
+      if (isVideo) sessionStorage.removeItem(resumableKey);
       setFile(null); setTitle("");
       const picker = document.getElementById("media-file") as HTMLInputElement | null;
       if (picker) picker.value = "";
