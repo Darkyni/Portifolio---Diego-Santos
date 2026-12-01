@@ -122,26 +122,28 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="app-program-highlight" aria-label="Programas de financiamento habitacional">
+        <section className="app-program-highlight" aria-label="Financiamento e benefícios habitacionais">
           <div className="app-program-heading">
-            <span>FACILIDADES PARA CONQUISTAR SEU LAR</span>
-            <h2>Seu financiamento é pelo <strong>Minha Casa, Minha Vida</strong></h2>
-            <p>E você também pode contar com o benefício do programa estadual Morar Bem Pernambuco.</p>
+            <span>CONDIÇÕES ESPECIAIS DE AQUISIÇÃO</span>
+            <h2>Financiamento habitacional pelo <strong>Minha Casa, Minha Vida</strong></h2>
+            <p>Possibilidade de obter subsídios por meio de programas habitacionais federal e estadual.</p>
           </div>
           <div className="app-program-cards">
             <article className="app-program-card app-program-federal">
-              <span className="app-program-eyebrow">PROGRAMA FEDERAL</span>
+              <span className="app-program-eyebrow">SUBSÍDIO FEDERAL</span>
               <strong>Minha Casa,<br />Minha Vida</strong>
-              <span className="app-program-description">Financiamento habitacional pela Caixa, conforme análise de crédito e enquadramento familiar.</span>
+              <span className="app-program-amount">Até R$ 55 mil</span>
+              <span className="app-program-description">Em subsídio habitacional, conforme renda familiar, enquadramento e regras do programa.</span>
             </article>
             <article className="app-program-card app-program-state">
-              <span className="app-program-eyebrow">PROGRAMA DE PERNAMBUCO</span>
+              <span className="app-program-eyebrow">BENEFÍCIO ESTADUAL</span>
               <strong>Morar Bem<br />Pernambuco</strong>
-              <span className="app-program-description">Possibilidade de benefício estadual para ajudar na conquista da casa própria, conforme os critérios vigentes.</span>
+              <span className="app-program-amount">Até R$ 20 mil</span>
+              <span className="app-program-description">Benefício estadual que pode complementar as condições para aquisição do imóvel.</span>
             </article>
           </div>
-          <p className="app-program-note">A concessão dos benefícios depende dos requisitos, da análise da instituição financeira e da disponibilidade do programa. Consulte sua possibilidade.</p>
-          <WhatsApp message={messages.simulacao} className="app-program-cta">QUERO SABER SE TENHO DIREITO <ArrowRight size={16} /></WhatsApp>
+          <p className="app-program-note">Os valores divulgados são limites de referência, não garantias de concessão. A aprovação e o valor efetivo dependem dos critérios de cada programa, da análise de crédito e da disponibilidade de recursos.</p>
+          <WhatsApp message={messages.simulacao} className="app-program-cta">CONSULTE AS CONDIÇÕES E SEU ENQUADRAMENTO <ArrowRight size={16} /></WhatsApp>
         </section>
 
         <nav className="app-tabs" aria-label="Informações do cartão">
