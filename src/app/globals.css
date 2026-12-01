@@ -540,3 +540,14 @@ body{background:#070a10;color:#edf2fa}
 .app-program-note{margin:9px 0 12px;color:#aebbd0;font-size:7px;line-height:1.6}
 .app-program-cta{min-height:41px;width:100%;padding:0 12px;border-radius:11px;background:#ff8a24;color:#101827;display:flex;align-items:center;justify-content:center;gap:8px;font-size:8px;font-weight:800;letter-spacing:.35px}
 @media(max-width:360px){.app-program-highlight{margin-left:12px;margin-right:12px;padding:15px 11px}.app-program-cards{gap:7px}.app-program-card{padding:10px 8px}.app-program-card>strong{font-size:12px}.app-program-description{font-size:7px}}
+
+
+/* Refinamento profissional dos destaques de subsídio */
+.app-program-heading h2{font-size:17px;line-height:1.35;letter-spacing:-.25px}
+.app-program-heading h2 strong{display:inline;color:#ffbd82}
+.app-program-amount{display:block;margin-top:1px;color:#ffbd82;font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.45px}
+.app-program-state .app-program-amount{color:#ffd0a5}
+.app-program-card{min-height:166px;gap:8px}
+.app-program-description{font-size:7.5px;line-height:1.5}
+.app-program-note{font-size:7px;line-height:1.55}
+.app-program-cta{font-size:7px;letter-spacing:.2px}
