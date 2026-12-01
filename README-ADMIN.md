@@ -13,9 +13,12 @@ Os limites do plano gratuito podem mudar. No momento, o Supabase Free inclui 1 G
 1. Crie um projeto em https://supabase.com/dashboard.
 2. No SQL Editor, execute todo o conteúdo de supabase/schema.sql.
 3. Em Authentication > Users, crie manualmente seu usuário administrador com seu e-mail e uma senha forte. Não habilite cadastro público no site.
-4. Na lista de usuários, abra sua conta e edite **App Metadata** (não User Metadata), adicionando:
-   {"role":"admin"}
-   Salve. Essa função é validada no middleware e nas políticas RLS do banco e do Storage.
+4. Depois de criar o usuário, volte ao SQL Editor e execute o comando abaixo, substituindo pelo e-mail exato usado no cadastro:
+   UPDATE auth.users
+   SET raw_app_meta_data = COALESCE(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+   WHERE lower(email) = lower('SEU_EMAIL_AQUI');
+   Confira se exatamente uma linha foi atualizada. Esse campo é protegido pelo Supabase e não pode ser alterado pelo próprio usuário. A função é validada no middleware e nas políticas RLS do banco e do Storage.
+5. Encerre qualquer sessão que tenha aberto antes da alteração e entre novamente para receber o novo token administrativo.
 5. Copie a Project URL e a chave publishable/anon do projeto.
 6. Na hospedagem, configure:
    - NEXT_PUBLIC_SUPABASE_URL
