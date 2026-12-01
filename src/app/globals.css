@@ -424,3 +424,61 @@ body{background:#070a10;color:#edf2fa}
     margin-bottom:14px;
   }
 }
+
+
+/* CORRECAO DA FOTO E LIMPEZA DA FAIXA DE ACOES */
+.app-profile-actions{
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0 20px!important;
+}
+.app-profile-actions::before,
+.app-profile-actions::after{display:none!important}
+.app-profile-actions .app-secondary-action{
+  background:#102b55!important;
+  border:1px solid #35527c!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.app-profile-actions .app-primary-action{
+  background:#ff8a24!important;
+  border:1px solid #ff8a24!important;
+  box-shadow:none!important;
+}
+.app-profile-main.app-profile-hero{
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  margin-bottom:16px!important;
+  background:#080c13!important;
+}
+.app-profile-banner:not(.app-profile-banner-fallback){
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+.app-profile-hero:after{
+  background:linear-gradient(180deg,#05091225 0%,transparent 42%,#05091220 70%,#050912dc 100%)!important;
+}
+@media(max-width:600px){
+  .app-profile-actions{padding:0 18px!important}
+  .app-profile-main.app-profile-hero{
+    height:auto!important;
+    min-height:0!important;
+    margin-bottom:14px!important;
+  }
+  .app-profile-banner:not(.app-profile-banner-fallback){
+    width:100%!important;
+    height:auto!important;
+    object-fit:contain!important;
+  }
+}
