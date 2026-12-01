@@ -13,3 +13,138 @@
 .cover-photo{position:absolute;inset:0}.modal-content img{display:block;max-width:100%;max-height:58vh;object-fit:contain;margin:0 auto 12px}.mark img{width:100%;height:100%;object-fit:contain}
 
 .upload-preview{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:12px;background:#f6f5f0;border:1px solid #e4e2da}.upload-preview img{width:104px;height:82px;object-fit:cover}.upload-preview span{font-size:10px;color:var(--muted)}
+
+
+/* ATUALIZACAO VISUAL — cartao digital em formato de aplicativo */
+:root{
+  --navy:#0b1d3a;
+  --navy2:#142b50;
+  --ink:#17243a;
+  --muted:#748096;
+  --cream:#f4f6fa;
+  --paper:#ffffff;
+  --gold:#ff9f32;
+  --line:#e7ebf2;
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:#e9edf4;color:var(--ink);font-family:'DM Sans',sans-serif}
+.app-card-page{min-height:100vh;padding:28px 16px 110px;background:radial-gradient(circle at 50% 0%,#d9e2f0 0,#edf1f7 44%,#e6ebf3 100%)}
+.app-shell{width:min(100%,540px);margin:0 auto;background:#fff;border:1px solid #ffffffb5;border-radius:28px;overflow:hidden;box-shadow:0 24px 80px #1023421a}
+.app-profile{position:relative;overflow:hidden;padding:22px 24px 24px;color:#fff;background:linear-gradient(145deg,#0b1d3a 0%,#142b50 65%,#1c3a64 100%)}
+.app-profile:before,.app-profile:after{content:"";position:absolute;border:1px solid #ffffff12;border-radius:50%;pointer-events:none}
+.app-profile:before{width:360px;height:360px;right:-190px;top:-190px}
+.app-profile:after{width:280px;height:280px;right:-150px;top:-145px}
+.app-profile-glow{position:absolute;width:220px;height:220px;right:-80px;bottom:-150px;background:#ff9f3233;filter:blur(55px);border-radius:50%}
+.app-topline,.app-profile-main,.app-profile-actions{position:relative;z-index:1}
+.app-topline{display:flex;align-items:center;justify-content:space-between}
+.app-brand{display:flex;align-items:center;gap:9px;font-size:9px;letter-spacing:1.9px;color:#dbe4f1;font-weight:700}
+.app-brand-mark{width:29px;height:29px;border:1px solid #ffad50;border-radius:9px;display:grid;place-items:center;color:#ffad50;font-family:'Playfair Display';font-size:13px}
+.app-share{width:36px;height:36px;border:1px solid #ffffff35;border-radius:12px;background:#ffffff12;color:#fff;display:grid;place-items:center;backdrop-filter:blur(12px)}
+.app-profile-main{display:flex;align-items:center;gap:17px;margin:30px 0 23px}
+.app-avatar-wrap{width:94px;height:94px;position:relative;flex-shrink:0;padding:4px;border-radius:28px;background:#ffffff20;border:1px solid #ffffff5c;backdrop-filter:blur(18px);box-shadow:0 8px 24px #0003}
+.app-avatar{width:100%;height:100%;border-radius:24px;object-fit:cover;object-position:center 25%;display:block}
+.app-avatar-fallback{display:grid;place-items:center;background:linear-gradient(140deg,#ffb45e,#e77b24);font-family:'Playfair Display';font-size:31px;color:#0b1d3a}
+.app-online-dot{position:absolute;width:13px;height:13px;border-radius:50%;right:0;bottom:3px;background:#57d69b;border:3px solid #132a4b}
+.app-profile-copy{min-width:0}
+.app-overline,.app-muted-label{display:block;font-size:8px;letter-spacing:1.6px;font-weight:700;color:#9aaaca}
+.app-profile-copy h1{font-family:'Playfair Display',serif;font-size:30px;font-weight:500;letter-spacing:-.6px;margin:6px 0 3px;color:#fff}
+.app-profile-copy p{font-size:11px;color:#d0d9e8;margin:0}
+.app-profile-copy p span{color:#ffad50;padding:0 3px}
+.app-location{display:flex;align-items:center;gap:5px;font-size:9px;color:#b5c2d8;margin-top:9px}
+.app-location svg{color:#ffad50}
+.app-profile-actions{display:flex;gap:9px}
+.app-primary-action,.app-secondary-action,.app-outline-action{min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;font-size:10px;font-weight:700;transition:transform .18s,background .18s}
+.app-primary-action{padding:0 16px;background:var(--gold);color:#142746;border:1px solid var(--gold);box-shadow:0 5px 15px #ff9f3233}
+.app-primary-action:hover,.app-secondary-action:hover,.app-outline-action:hover{transform:translateY(-1px)}
+.app-secondary-action{padding:0 14px;background:#ffffff13;border:1px solid #ffffff35;color:#f4f7fc;backdrop-filter:blur(15px)}
+.app-property-preview{padding:22px 22px 17px}
+.app-section-kicker{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.app-section-kicker>span:first-child{font-size:8px;letter-spacing:1.8px;color:#77849b;font-weight:700}
+.app-live-pill{font-size:7px;letter-spacing:.7px;color:#b65c12;background:#fff0df;padding:6px 8px;border-radius:20px;font-weight:700}
+.app-property-image{height:190px;border-radius:17px;overflow:hidden;position:relative;background:linear-gradient(140deg,#d8e0ec,#9eacc1 55%,#687b99);display:grid;place-items:center}
+.app-property-image>img{width:100%;height:100%;object-fit:cover;display:block}
+.app-property-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;color:#425674}
+.app-property-placeholder>span{font-size:8px;letter-spacing:1.6px;font-weight:700}
+.app-property-placeholder small{font-size:8px;color:#62728b}
+.app-property-badge{position:absolute;left:12px;bottom:12px;padding:7px 10px;border-radius:9px;background:#0b1d3acc;color:#fff;font-size:8px;backdrop-filter:blur(12px)}
+.app-property-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:17px 0 13px}
+.app-property-heading h2{font-family:'Playfair Display';font-size:23px;font-weight:500;line-height:1.15;margin:5px 0 0;color:#122544}
+.app-muted-label{font-size:7px;color:#8995a8}
+.app-price{text-align:right;flex-shrink:0}
+.app-price strong{display:block;color:#e77f20;font-size:16px;white-space:nowrap}
+.app-price small{font-size:7px;color:#8995a8}
+.app-mini-features{display:flex;gap:7px;flex-wrap:wrap}
+.app-mini-features span{display:flex;align-items:center;gap:5px;padding:7px 9px;background:#f3f6fa;border:1px solid #edf0f5;border-radius:9px;color:#58667d;font-size:8px}
+.app-mini-features svg{color:#e98a2c}
+.app-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 22px;padding:5px;background:#f0f3f8;border-radius:14px}
+.app-tabs button{border:0;background:transparent;color:#77849a;min-height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:9px;font-weight:700}
+.app-tabs button.active{background:#fff;color:#102448;box-shadow:0 2px 9px #172b4a12}
+.app-tabs button.active svg{color:#f08a27}
+.app-tab-content{padding:24px 22px 22px;min-height:260px}
+.app-content-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.app-content-heading h3{font-family:'Playfair Display';font-size:22px;font-weight:500;color:#132747;margin:5px 0 0}
+.app-count{font-size:8px;color:#a0aabd;letter-spacing:1px}
+.app-description{font-size:10px;line-height:1.8;color:#758197;margin:0 0 15px}
+.app-accordion{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 1px;border:0;border-top:1px solid #edf0f4;background:#fff;color:#273852;text-align:left;font-size:10px;font-weight:700}
+.app-accordion>span{display:flex;align-items:center;gap:9px}
+.app-accordion>span svg{color:#e88a2b}
+.app-accordion>svg{color:#929db0;transition:transform .2s}
+.app-accordion.open>svg{transform:rotate(180deg)}
+.app-accordion-body{padding:2px 0 16px 26px;font-size:9px;line-height:1.8;color:#748096}
+.app-feature-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.app-feature-list span,.app-accordion-body>p{display:flex;align-items:center;gap:7px;margin:0}
+.app-feature-list svg,.app-accordion-body>p svg{color:#e88a2b;flex-shrink:0}
+.app-accordion-body>p{margin-top:12px}
+.app-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.app-gallery button{padding:0;border:0;border-radius:10px;overflow:hidden;background:#f1f4f8;text-align:left;color:#243550;font-size:8px}
+.app-gallery img{display:block;width:100%;height:85px;object-fit:cover}
+.app-gallery button span{display:block;padding:7px}
+.app-gallery>p{grid-column:1/-1;margin:0;color:#8792a5}
+.app-installment{padding:17px;border-radius:14px;background:linear-gradient(120deg,#fff4e7,#fffaf4);border:1px solid #ffe5c8;margin:16px 0}
+.app-installment span,.app-installment small{display:block;font-size:7px;letter-spacing:1px;color:#9a7957}
+.app-installment strong{display:block;font-size:19px;color:#d8731c;margin:7px 0}
+.app-installment small{letter-spacing:0;font-size:8px;line-height:1.5}
+.app-inline-link{display:inline-flex;align-items:center;gap:6px;color:#dc791f;font-weight:700;margin-top:12px}
+.app-quick-questions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.app-outline-action{padding:0 12px;min-height:36px;border:1px solid #f3c28e;background:#fffaf4;color:#ad5b18;font-size:8px}
+.app-about-card{display:flex;align-items:center;gap:13px;padding:13px;border:1px solid #edf0f4;border-radius:14px;margin:16px 0}
+.app-about-card img,.app-about-monogram{width:55px;height:55px;border-radius:13px;object-fit:cover}
+.app-about-monogram{display:grid;place-items:center;background:#102448;color:#ffad50;font-family:'Playfair Display';font-size:20px}
+.app-about-card>div:last-child{display:flex;flex-direction:column;gap:4px}
+.app-about-card strong{font-size:11px;color:#152846}
+.app-about-card span,.app-about-card small{font-size:8px;color:#7a879b}
+.app-agency{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #edf0f4;margin:17px 0}
+.app-agency svg{color:#e88a2b}
+.app-agency span{display:flex;flex-direction:column;gap:3px}
+.app-agency strong{font-size:9px;color:#243550}
+.app-agency small{font-size:8px;color:#8490a3}
+.app-wide-action{width:100%}
+.app-footer{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;background:#f7f8fa;color:#9aa4b4;font-size:7px}
+.app-bottom-bar{position:fixed;z-index:30;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#ffffffed;border-top:1px solid #e4e9f0;backdrop-filter:blur(18px);display:flex;justify-content:center}
+.app-bottom-button{width:min(100%,508px);height:46px;border-radius:14px;background:#ff9f32;color:#102448;display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:700;box-shadow:0 4px 15px #ff9f3233}
+.app-gallery-modal{position:fixed;inset:0;z-index:60;background:#07152df2;display:flex;align-items:center;justify-content:center;gap:15px;padding:24px}
+.app-gallery-modal img{max-width:min(75vw,680px);max-height:78vh;object-fit:contain;border-radius:12px}
+.app-gallery-modal button{background:#ffffff18;color:#fff;border:1px solid #ffffff35;border-radius:12px;width:40px;height:40px;display:grid;place-items:center}
+.app-gallery-modal .app-gallery-close{position:absolute;right:20px;top:20px}
+.is-disabled{opacity:.5}
+@media(max-width:600px){
+ .app-card-page{padding:0 0 88px;background:#fff}
+ .app-shell{width:100%;border:0;border-radius:0;box-shadow:none}
+ .app-profile{padding:19px 20px 21px;border-radius:0 0 24px 24px}
+ .app-profile-main{margin:25px 0 19px;gap:13px}
+ .app-avatar-wrap{width:82px;height:82px;border-radius:24px}
+ .app-avatar{border-radius:20px}
+ .app-profile-copy h1{font-size:26px}
+ .app-property-preview{padding:19px 18px 16px}
+ .app-property-image{height:174px}
+ .app-property-heading h2{font-size:21px}
+ .app-tabs{margin:0 18px}
+ .app-tab-content{padding:22px 18px 20px}
+ .app-footer{padding:14px 18px}
+ .app-gallery-modal{gap:6px;padding:12px}
+ .app-gallery-modal img{max-width:78vw}
+}
+@media(min-width:601px){
+ .app-bottom-bar{background:transparent;border:0;backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){.app-card-page *{scroll-behavior:auto!important;transition:none!important}}
