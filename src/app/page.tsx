@@ -149,7 +149,7 @@ export default function HomePage() {
             <p className="app-description">Conheça o imóvel por vídeos e fotos reais feitos no local. Assista à visita guiada e explore os ambientes com calma.</p>
             {tourVideo ? <div className="app-tour-video-wrap">
               <div className="app-tour-sound-row"><span>{tourMuted ? "Vídeo inicia sem som" : "Som ativado"}</span><button type="button" onClick={() => setTourMuted(value => !value)} aria-pressed={!tourMuted}>{tourMuted ? "Ativar som" : "Desativar som"}</button></div>
-              <video className="app-tour-video" controls playsInline preload="metadata" muted={tourMuted} poster={cover || undefined}>
+              <video className="app-tour-video" controls playsInline preload="metadata" muted={tourMuted} onVolumeChange={(event) => setTourMuted(event.currentTarget.muted)} poster={cover || undefined}>
                 <source src={tourVideo.public_url} />
                 Seu navegador não conseguiu reproduzir este vídeo.
               </video>
