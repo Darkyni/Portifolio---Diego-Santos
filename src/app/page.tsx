@@ -122,6 +122,28 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="app-program-highlight" aria-label="Programas de financiamento habitacional">
+          <div className="app-program-heading">
+            <span>FACILIDADES PARA CONQUISTAR SEU LAR</span>
+            <h2>Seu financiamento é pelo <strong>Minha Casa, Minha Vida</strong></h2>
+            <p>E você também pode contar com o benefício do programa estadual Morar Bem Pernambuco.</p>
+          </div>
+          <div className="app-program-cards">
+            <article className="app-program-card app-program-federal">
+              <span className="app-program-eyebrow">PROGRAMA FEDERAL</span>
+              <strong>Minha Casa,<br />Minha Vida</strong>
+              <span className="app-program-description">Financiamento habitacional pela Caixa, conforme análise de crédito e enquadramento familiar.</span>
+            </article>
+            <article className="app-program-card app-program-state">
+              <span className="app-program-eyebrow">PROGRAMA DE PERNAMBUCO</span>
+              <strong>Morar Bem<br />Pernambuco</strong>
+              <span className="app-program-description">Possibilidade de benefício estadual para ajudar na conquista da casa própria, conforme os critérios vigentes.</span>
+            </article>
+          </div>
+          <p className="app-program-note">A concessão dos benefícios depende dos requisitos, da análise da instituição financeira e da disponibilidade do programa. Consulte sua possibilidade.</p>
+          <WhatsApp message={messages.simulacao} className="app-program-cta">QUERO SABER SE TENHO DIREITO <ArrowRight size={16} /></WhatsApp>
+        </section>
+
         <nav className="app-tabs" aria-label="Informações do cartão">
           <button className={tab === "imovel" ? "active" : ""} onClick={() => setTab("imovel")}><Home size={16} /> Imóvel</button>
           <button className={tab === "condicoes" ? "active" : ""} onClick={() => setTab("condicoes")}><BadgeCheck size={16} /> Condições</button>
