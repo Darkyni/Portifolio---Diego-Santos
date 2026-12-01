@@ -6,7 +6,7 @@ export const site = {
   agencyCreci: "16306J",
   region: "Surubim e região · Pernambuco",
   whatsapp: "5581973303801", // Informe DDI + DDD + número, somente dígitos. Ex.: 5581999999999
-  instagram: "", // URL completa do perfil
+  instagram: "https://www.instagram.com/diego.santoscorretor/",
   facebook: "",
   email: "",
   property: {
