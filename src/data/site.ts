@@ -6,12 +6,12 @@ export const site = {
   agencyCreci: "16306J",
   region: "Surubim e região · Pernambuco",
   whatsapp: "5581973303801", // Informe DDI + DDD + número, somente dígitos. Ex.: 5581999999999
-  instagram: "", // URL completa do perfil
+  instagram: "https://www.instagram.com/diego.santoscorretor/",
   facebook: "",
   email: "",
   property: {
     title: "Seu novo lar em Surubim",
-    location: "Surubim · Pernambuco",
+    location: "Residencial Pop Surubim · Lagoa da Vaca, Surubim–PE",
     price: "R$ 185.000",
     installment: "A partir de R$ 550/mês",
     program: "Minha Casa, Minha Vida",
