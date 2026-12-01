@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, BadgeCheck, Check, ChevronDown, Home, Instagram, MapPin, MessageCircle, Share2, ShieldCheck, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, Check, ChevronDown, Home, Instagram, MapPin, MessageCircle, Share2, ShieldCheck, UserRound, X, ZoomIn, ZoomOut } from "lucide-react";
 import { site, whatsappLink } from "@/data/site";
 
 type SiteMedia = { id: string; title: string; section: string; public_url: string };
@@ -23,6 +23,7 @@ export default function HomePage() {
   const [tab, setTab] = useState<Tab>("imovel");
   const [expanded, setExpanded] = useState<string | null>("galeria");
   const [gallery, setGallery] = useState<number | null>(null);
+  const [galleryZoom, setGalleryZoom] = useState(1);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -37,6 +38,31 @@ export default function HomePage() {
   const cover = imageFor("property_cover");
   const galleryImages = media.filter((item) => item.section === "property_gallery");
   const toggle = (key: string) => setExpanded((current) => current === key ? null : key);
+  const closeGallery = () => { setGallery(null); setGalleryZoom(1); };
+  const showGalleryImage = (index: number) => {
+    if (!galleryImages.length) return;
+    setGallery((index + galleryImages.length) % galleryImages.length);
+    setGalleryZoom(1);
+  };
+  const zoomGallery = () => setGalleryZoom((current) => current >= 3 ? 1 : Math.min(3, current + 1));
+
+  useEffect(() => {
+    if (gallery === null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeGallery();
+      if (event.key === "ArrowRight") showGalleryImage(gallery + 1);
+      if (event.key === "ArrowLeft") showGalleryImage(gallery - 1);
+      if (event.key === "+" || event.key === "=") zoomGallery();
+      if (event.key === "-") setGalleryZoom((current) => Math.max(1, current - 1));
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [gallery, galleryImages.length]);
 
   async function share() {
     const data = { title: "Diego Santos | Cartão digital", text: "Conheça o imóvel e fale comigo.", url: window.location.href };
@@ -147,7 +173,18 @@ export default function HomePage() {
 
       <div className="app-bottom-bar"><WhatsApp message={messages.simulacao} className="app-bottom-button"><MessageCircle size={18} /> Consultar condições <ArrowRight size={17} /></WhatsApp></div>
 
-      {gallery !== null && galleryImages[gallery] && <div className="app-gallery-modal" role="dialog" aria-modal="true" aria-label="Foto do imóvel"><button className="app-gallery-close" onClick={() => setGallery(null)} aria-label="Fechar">Fechar</button><img src={galleryImages[gallery].public_url} alt={galleryImages[gallery].title} /></div>}
+      {gallery !== null && galleryImages[gallery] && <div className="app-gallery-modal" role="dialog" aria-modal="true" aria-label="Galeria de fotos do imóvel" onClick={(event) => { if (event.target === event.currentTarget) closeGallery(); }}>
+        <div className="app-gallery-toolbar">
+          <span>{gallery + 1} / {galleryImages.length}</span>
+          <button type="button" onClick={() => setGalleryZoom((current) => Math.max(1, current - 1))} aria-label="Diminuir zoom" disabled={galleryZoom <= 1}><ZoomOut size={19} /></button>
+          <button type="button" onClick={zoomGallery} aria-label={galleryZoom >= 3 ? "Redefinir zoom" : "Aumentar zoom"}><ZoomIn size={19} /><small>{galleryZoom}×</small></button>
+          <button type="button" onClick={closeGallery} aria-label="Fechar galeria"><X size={21} /></button>
+        </div>
+        {galleryImages.length > 1 && <button type="button" className="app-gallery-nav app-gallery-prev" onClick={() => showGalleryImage(gallery - 1)} aria-label="Foto anterior"><ArrowLeft size={22} /></button>}
+        <div className="app-gallery-stage"><img src={galleryImages[gallery].public_url} alt={galleryImages[gallery].title} style={{ transform: `scale(${galleryZoom})` }} /></div>
+        {galleryImages.length > 1 && <button type="button" className="app-gallery-nav app-gallery-next" onClick={() => showGalleryImage(gallery + 1)} aria-label="Próxima foto"><ArrowRight size={22} /></button>}
+        <div className="app-gallery-caption">{galleryImages[gallery].title}</div>
+      </div>}
     </main>
   );
 }
