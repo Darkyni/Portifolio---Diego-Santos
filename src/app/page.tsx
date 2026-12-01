@@ -68,13 +68,10 @@ export default function HomePage() {
             <span className="app-brand"><span className="app-brand-mark">DS</span> CARTÃO DIGITAL</span>
             <button className="app-share" onClick={share} aria-label="Compartilhar cartão"><Share2 size={17} /></button>
           </div>
-          <div className="app-profile-main">
-            <div className="app-avatar-wrap">
-              {portrait ? <img className="app-avatar" src={portrait} alt="Foto profissional de Diego Santos" /> : <div className="app-avatar app-avatar-fallback">DS</div>}
-              <span className="app-online-dot" />
-            </div>
+          <div className="app-profile-main app-profile-hero">
+            {portrait ? <img className="app-profile-banner" src={portrait} alt="Foto profissional de Diego Santos" /> : <div className="app-profile-banner app-profile-banner-fallback">DS</div>}
             <div className="app-profile-copy">
-              <span className="app-overline">SEU CORRETOR DE CONFIANÇA</span>
+              <span className="app-overline">CORRETOR DE IMÓVEIS</span>
               <h1>{site.name}</h1>
               <p>{site.role} <span>·</span> CRECI {site.creci}</p>
               <div className="app-location"><MapPin size={13} /> {site.region}</div>
