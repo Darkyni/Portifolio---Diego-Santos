@@ -35,7 +35,7 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
     if (!file) return setMessage("Escolha uma imagem antes de enviar.");
     const isVideo = section === "tour_video";
     if (isVideo ? !allowedVideos.includes(file.type) : !allowedImages.includes(file.type)) return setMessage(isVideo ? "Formato não permitido. Use MP4, WEBM ou MOV." : "Formato não permitido. Use JPG, PNG ou WEBP.");
-    if (file.size > (isVideo ? VIDEO_MAX_BYTES : IMAGE_MAX_BYTES)) return setMessage(isVideo ? "O vídeo ultrapassa o limite de 50 MB. Reduza a resolução ou comprima o arquivo." : "A imagem ultrapassa o limite de 8 MB.");
+    if (file.size > (isVideo ? VIDEO_MAX_BYTES : IMAGE_MAX_BYTES)) return setMessage(isVideo ? "O projeto está no plano gratuito do Supabase, que limita cada arquivo a 50 MB. Para enviar vídeos maiores, será necessário atualizar o plano e o limite global do Storage." : "A imagem ultrapassa o limite de 8 MB.");
     setBusy(true); setMessage("");
     const extension = file.type === "image/jpeg" ? "jpg" : file.type === "video/quicktime" ? "mov" : file.type.split("/")[1];
     const path = section + "/" + crypto.randomUUID() + "." + extension;
@@ -76,7 +76,7 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
 
   return <div className="media-manager">
     <section className="upload-panel">
-      <div className="upload-heading">{section === "tour_video" ? <Video/> : <ImagePlus/>}<div><h2>{section === "tour_video" ? "Adicionar vídeo da visita" : "Adicionar fotografia"}</h2><p>Fotos: JPG/PNG/WEBP até 8 MB · Vídeos: MP4/WEBM/MOV até 50 MB</p></div></div>
+      <div className="upload-heading">{section === "tour_video" ? <Video/> : <ImagePlus/>}<div><h2>{section === "tour_video" ? "Adicionar vídeo da visita" : "Adicionar fotografia"}</h2><p>Fotos: JPG/PNG/WEBP até 8 MB · Vídeos: MP4/WEBM/MOV · limite atual de 50 MB</p></div></div>
       <div className="upload-fields">
         <label>Onde a imagem será usada<select value={section} onChange={e => setSection(e.target.value)}>{sections.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></label>
         <label>Nome ou legenda<input value={title} onChange={e => setTitle(e.target.value)} placeholder="Ex.: Fachada principal"/></label>
@@ -92,6 +92,6 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
       <div className="media-card-info"><strong>{item.title}</strong><span>{sections.find(s => s.value === item.section)?.label || item.section}</span><small>{item.published ? "Publicado" : "Oculto"}</small></div>
       <div className="media-card-actions"><button onClick={() => toggle(item)} title={item.published ? "Ocultar" : "Publicar"}>{item.published ? <EyeOff/> : <Eye/>}<span className="sr-only">{item.published ? "Ocultar" : "Publicar"}</span></button><button onClick={() => remove(item)} title="Excluir"><Trash2/><span className="sr-only">Excluir</span></button></div>
     </article>)}</div>}
-    <p className="admin-storage-note">Fotos e vídeos ficam no Supabase Storage. Para manter o cartão rápido, prefira vídeos curtos em MP4/H.264, resolução 720p e até 50 MB. O plano gratuito tem limites de armazenamento e tráfego.</p>
+    <p className="admin-storage-note">Fotos e vídeos ficam no Supabase Storage. O plano atual limita cada arquivo a 50 MB. Vídeos maiores exigem upgrade do plano do Supabase e aumento do limite global de upload. Para manter o cartão rápido, prefira MP4/H.264 e resolução 720p.</p>
   </div>;
 }
