@@ -122,10 +122,18 @@ body{background:#e9edf4;color:var(--ink);font-family:'DM Sans',sans-serif}
 .app-footer{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;background:#f7f8fa;color:#9aa4b4;font-size:7px}
 .app-bottom-bar{position:fixed;z-index:30;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#ffffffed;border-top:1px solid #e4e9f0;backdrop-filter:blur(18px);display:flex;justify-content:center}
 .app-bottom-button{width:min(100%,508px);height:46px;border-radius:14px;background:#ff9f32;color:#102448;display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:700;box-shadow:0 4px 15px #ff9f3233}
-.app-gallery-modal{position:fixed;inset:0;z-index:60;background:#07152df2;display:flex;align-items:center;justify-content:center;gap:15px;padding:24px}
-.app-gallery-modal img{max-width:min(75vw,680px);max-height:78vh;object-fit:contain;border-radius:12px}
-.app-gallery-modal button{background:#ffffff18;color:#fff;border:1px solid #ffffff35;border-radius:12px;width:40px;height:40px;display:grid;place-items:center}
-.app-gallery-modal .app-gallery-close{position:absolute;right:20px;top:20px}
+.app-gallery-modal{position:fixed;inset:0;z-index:100;background:rgba(4,12,25,.97);display:flex;align-items:center;justify-content:center;padding:72px 64px 58px;overflow:hidden}
+.app-gallery-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:auto;overscroll-behavior:contain}
+.app-gallery-stage img{display:block;max-width:min(100%,1000px);max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px;transform-origin:center center;transition:transform .2s ease;user-select:none}
+.app-gallery-modal button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:12px;min-width:42px;height:42px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.app-gallery-modal button:disabled{opacity:.35;cursor:not-allowed}
+.app-gallery-toolbar{position:absolute;z-index:2;top:16px;right:18px;display:flex;align-items:center;gap:9px}
+.app-gallery-toolbar>span{color:#fff;font-size:13px;margin-right:6px;font-variant-numeric:tabular-nums}
+.app-gallery-toolbar small{font-size:11px}
+.app-gallery-nav{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:46px!important;height:52px!important}
+.app-gallery-prev{left:14px}
+.app-gallery-next{right:14px}
+.app-gallery-caption{position:absolute;bottom:17px;left:70px;right:70px;color:#fff;text-align:center;font-size:13px;text-shadow:0 1px 5px #000;pointer-events:none}
 .is-disabled{opacity:.5}
 @media(max-width:600px){
  .app-card-page{padding:0 0 88px;background:#fff}
