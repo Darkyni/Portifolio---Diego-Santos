@@ -521,3 +521,22 @@ body{background:#070a10;color:#edf2fa}
 .app-upload-progress strong{color:#ffad68}
 .app-upload-progress progress{display:block;width:100%;height:8px;margin:10px 0 6px;accent-color:#ff8a24}
 .app-upload-progress small{font-size:8px;color:#aab8ca}
+
+
+/* DESTAQUE PRINCIPAL — MINHA CASA, MINHA VIDA + MORAR BEM */
+.app-program-highlight{margin:0 18px 18px;padding:18px 15px 15px;border:1px solid #344b6b;border-radius:17px;background:linear-gradient(145deg,#172b47 0%,#101b2d 100%);box-shadow:0 9px 24px #0003}
+.app-program-heading>span{display:block;color:#ffad68;font-size:7px;font-weight:800;letter-spacing:1.35px}
+.app-program-heading h2{margin:8px 0 6px;color:#f5f7fb;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.35px}
+.app-program-heading h2 strong{color:#ffad68}
+.app-program-heading p{margin:0;color:#c0ccdc;font-size:9px;line-height:1.6}
+.app-program-cards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 10px}
+.app-program-card{min-width:0;min-height:140px;padding:12px 11px;border:1px solid #405879;border-radius:12px;background:linear-gradient(145deg,#1c3558,#15243a);display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.app-program-state{border-color:#80552f;background:linear-gradient(145deg,#3a2b1e,#251e1b)}
+.app-program-eyebrow{font-size:6px;font-weight:800;letter-spacing:.9px;color:#a9bdd8}
+.app-program-state .app-program-eyebrow{color:#ffbd82}
+.app-program-card>strong{font-size:13px;line-height:1.2;color:#fff;letter-spacing:-.25px}
+.app-program-state>strong{color:#ffd0a5}
+.app-program-description{font-size:8px;line-height:1.55;color:#c0ccdc}
+.app-program-note{margin:9px 0 12px;color:#aebbd0;font-size:7px;line-height:1.6}
+.app-program-cta{min-height:41px;width:100%;padding:0 12px;border-radius:11px;background:#ff8a24;color:#101827;display:flex;align-items:center;justify-content:center;gap:8px;font-size:8px;font-weight:800;letter-spacing:.35px}
+@media(max-width:360px){.app-program-highlight{margin-left:12px;margin-right:12px;padding:15px 11px}.app-program-cards{gap:7px}.app-program-card{padding:10px 8px}.app-program-card>strong{font-size:12px}.app-program-description{font-size:7px}}
