@@ -77,7 +77,6 @@ export default function HomePage() {
           <div className="app-profile-actions">
             <WhatsApp message={messages.geral} className="app-primary-action"><MessageCircle size={17} /> WhatsApp</WhatsApp>
             {site.instagram ? <a className="app-secondary-action" href={site.instagram} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a> : <span className="app-secondary-action is-disabled"><Instagram size={17} /> Instagram</span>}
-            <button className="app-share-inline" onClick={share} aria-label="Compartilhar cartão"><Share2 size={16} /> {copied ? "Link copiado" : "Compartilhar"}</button>
           </div>
         </header>
 
