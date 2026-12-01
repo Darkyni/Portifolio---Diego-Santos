@@ -2,7 +2,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.site_media (
   id uuid primary key default gen_random_uuid(),
   title text not null check (char_length(title) between 1 and 120),
-  section text not null check (section in ('portrait','hero','property_cover','property_gallery','about','logo')),
+  section text not null check (section in ('portrait','hero','property_cover','property_gallery','about','logo','tour_video','tour_room')),
   path text not null unique,
   public_url text not null,
   published boolean not null default true,
@@ -27,8 +27,8 @@ drop policy if exists "Only admin can delete media" on public.site_media;
 create policy "Only admin can delete media" on public.site_media for delete to authenticated
 using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('site-media', 'site-media', true, 8388608, array['image/jpeg','image/png','image/webp'])
-on conflict (id) do update set public = true, file_size_limit = 8388608, allowed_mime_types = array['image/jpeg','image/png','image/webp'];
+values ('site-media', 'site-media', true, 52428800, array['image/jpeg','image/png','image/webp','video/mp4','video/webm','video/quicktime'])
+on conflict (id) do update set public = true, file_size_limit = 52428800, allowed_mime_types = array['image/jpeg','image/png','image/webp','video/mp4','video/webm','video/quicktime'];
 drop policy if exists "Public can view site media files" on storage.objects;
 create policy "Public can view site media files" on storage.objects for select to anon, authenticated using (bucket_id = 'site-media');
 drop policy if exists "Only admin can upload site media" on storage.objects;
