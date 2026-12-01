@@ -502,3 +502,14 @@ body{background:#070a10;color:#edf2fa}
 
 /* AVISO DE AUDIO DO TOUR */
 .app-tour-muted-note{display:block;margin:8px 0 12px;color:#9eacc0;font-size:8px;line-height:1.6}
+
+
+/* GALERIA VISIVEL NO CARTAO E CONTROLE DE AUDIO DO TOUR */
+.app-tour-sound-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#111c2c;border-bottom:1px solid #26354b;color:#aebbd0;font-size:9px}
+.app-tour-sound-row button{border:1px solid #3a5579;border-radius:9px;background:#183765;color:#fff;padding:7px 11px;font-size:9px;font-weight:700}
+.app-tour-sound-row button:hover{border-color:#ff8a24;color:#ffb36f}
+.app-upload-progress{margin:12px 0;padding:12px;border:1px solid #36557d;border-radius:12px;background:#111c2c;color:#eaf0fa}
+.app-upload-progress>div{display:flex;justify-content:space-between;gap:10px;font-size:10px}
+.app-upload-progress strong{color:#ffad68}
+.app-upload-progress progress{display:block;width:100%;height:8px;margin:10px 0 6px;accent-color:#ff8a24}
+.app-upload-progress small{font-size:8px;color:#aab8ca}
