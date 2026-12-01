@@ -303,3 +303,124 @@ body{background:#080d18;color:#111827}
   .app-profile-copy h1{font-size:20px}
   .app-profile-copy p{font-size:6px}
 }
+
+
+/* AJUSTE FINO — PRETO DOMINANTE, AZUL SECUNDÁRIO, LARANJA DE AÇÃO */
+:root{
+  --navy:#101f3b;
+  --navy2:#183765;
+  --ink:#edf2fa;
+  --muted:#9aa8bd;
+  --cream:#111a29;
+  --paper:#0b0f16;
+  --gold:#ff8a24;
+  --line:#26354b;
+}
+body{background:#070a10;color:#edf2fa}
+.app-card-page{
+  background:#070a10;
+}
+.app-shell{
+  background:#0d131e;
+  border:1px solid #1e2b40;
+  box-shadow:0 24px 80px #0009;
+}
+.app-profile{
+  background:#080c13;
+  border-radius:0;
+  padding-bottom:18px;
+}
+.app-profile-main.app-profile-hero{
+  border-radius:0!important;
+  margin-bottom:16px;
+}
+.app-profile-banner{
+  border-radius:0!important;
+}
+.app-profile-hero:after{
+  background:linear-gradient(180deg,#05091255 0%,transparent 30%,#05091220 52%,#050912e8 100%);
+}
+.app-property-preview,
+.app-tab-content{background:#0d131e}
+.app-section-kicker>span:first-child,
+.app-muted-label{color:#8fa2bd}
+.app-property-heading h2,
+.app-content-heading h3{color:#f0f4fb}
+.app-price strong{color:#ff9a42}
+.app-mini-features span{
+  background:#141f30;
+  border-color:#26354b;
+  color:#c1ccdc;
+}
+.app-tabs{
+  background:#111c2c;
+  border:1px solid #23344e;
+}
+.app-tabs button{color:#9aaac0}
+.app-tabs button.active{
+  background:#183765;
+  color:#fff;
+  box-shadow:0 3px 12px #0005;
+}
+.app-accordion{
+  background:#0d131e;
+  border-color:#26354b;
+  color:#e7edf7;
+}
+.app-accordion>svg{color:#93a4bd}
+.app-accordion-body{color:#aab7ca}
+.app-feature-list svg,.app-accordion-body>p svg{color:#ff9638}
+.app-installment{
+  background:linear-gradient(120deg,#1b2a40,#172337);
+  border-color:#344a69;
+}
+.app-installment span,.app-installment small{color:#b0bfd2}
+.app-installment strong{color:#ff9a42}
+.app-about-card{
+  background:#131e2e;
+  border-color:#26354b;
+}
+.app-about-card strong,.app-agency strong{color:#f0f4fb}
+.app-about-card span,.app-about-card small,.app-agency small{color:#a1b0c4}
+.app-agency{border-color:#26354b}
+.app-outline-action{
+  background:#17253a;
+  border-color:#36557d;
+  color:#ffad68;
+}
+.app-tour-video-wrap{background:#111c2c;border-color:#26354b}
+.app-tour-video-caption strong,.app-tour-rooms-heading strong{color:#edf2fa}
+.app-tour-video-caption span,.app-tour-rooms-heading span{color:#9aaac0}
+.app-tour-empty{
+  background:#111c2c;
+  border-color:#34445c;
+  color:#e8eef8;
+}
+.app-tour-empty span,.app-tour-hint{color:#a4b2c6}
+.app-tour-note{background:#141f30;color:#aab8ca}
+.app-footer{
+  background:#080d15;
+  color:#8190a6;
+  border-top:1px solid #202d40;
+}
+.app-bottom-bar{
+  background:#080c13ed;
+  border-color:#26354b;
+}
+.app-bottom-button{
+  background:#ff8a24;
+  color:#111827;
+}
+.app-gallery-modal{background:#05080df5}
+.app-gallery button{background:#172337;color:#edf2fa}
+.app-gallery button span{color:#edf2fa}
+.app-gallery>p{color:#a4b2c6}
+.app-live-pill{background:#302216;color:#ffb16e}
+.app-property-badge{background:#080c13eF;color:#fff}
+@media(max-width:600px){
+  .app-profile{border-radius:0!important}
+  .app-profile-main.app-profile-hero{
+    border-radius:0!important;
+    margin-bottom:14px;
+  }
+}
