@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, BadgeCheck, Check, ChevronLeft, ChevronRight, Instagram, MapPin, Menu, MessageCircle, Share2, ShieldCheck, X } from "lucide-react";
 import { site, whatsappLink } from "@/data/site";
-import { useEffect } from "react";
 type SiteMedia = { id: string; title: string; section: string; public_url: string };
 
 const wa = (message: string) => whatsappLink(message);
@@ -27,6 +26,7 @@ export default function Home() {
   const [media, setMedia] = useState<SiteMedia[]>([]);
   useEffect(() => { fetch("/api/media", { cache: "no-store" }).then(r => r.ok ? r.json() : { media: [] }).then(d => setMedia(d.media || [])).catch(() => setMedia([])); }, []);
   const imageFor = (section: string) => media.find(item => item.section === section)?.public_url;
+  const portraitImage = imageFor("portrait") || imageFor("hero");
   const galleryImages = media.filter(item => item.section === "property_gallery");
 
   async function share() {
@@ -42,7 +42,7 @@ export default function Home() {
     <header className="topbar"><a className="wordmark" href="#inicio"><span className="mark">DS</span><span>DIEGO SANTOS<small>CONSULTORIA IMOBILIÁRIA</small></span></a><nav className="desktop-nav">{nav}</nav><button className="menu-toggle" aria-label="Abrir menu" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></header>
     {menu && <nav className="mobile-menu">{nav}</nav>}
 
-    <section className="hero" id="inicio"><div className="hero-text"><div className="eyebrow"><span/> CORRETOR DE IMÓVEIS · CRECI {site.creci}</div><h1>O lugar onde<br/>sua <em>nova história</em><br/>começa.</h1><p>Encontre seu novo lar com segurança, transparência e acompanhamento em cada etapa. Estou aqui para ajudar você a conquistar seu imóvel.</p><div className="hero-actions"><ContactLink message="Olá, Diego! Gostaria de conversar sobre os imóveis disponíveis." className="button button-gold"><MessageCircle size={18}/> Fale comigo</ContactLink><a className="button button-outline" href="#empreendimento">Conheça o imóvel <ArrowDown size={17}/></a></div><div className="hero-proof"><ShieldCheck size={17}/><span>Atendimento próximo e orientação do início à entrega das chaves</span></div></div><div className="hero-visual"><div className="portrait-placeholder">{imageFor("portrait") ? <img className="managed-photo portrait-photo" src={imageFor("portrait")} alt="Diego Santos, corretor de imóveis"/> : <><div className="portrait-monogram">DS</div><span>INSIRA SUA FOTO PROFISSIONAL</span></>}</div><div className="portrait-caption"><strong>{site.name}</strong><span>{site.role} · CRECI {site.creci}</span></div><div className="hero-stamp"><BadgeCheck/><span>Atendimento<br/>personalizado</span></div></div><div className="hero-bottom"><span>{site.region}</span><span>01 — 03</span></div></section>
+    <section className="hero" id="inicio"><div className="hero-text"><div className="eyebrow"><span/> CORRETOR DE IMÓVEIS · CRECI {site.creci}</div><h1>O lugar onde<br/>sua <em>nova história</em><br/>começa.</h1><p>Encontre seu novo lar com segurança, transparência e acompanhamento em cada etapa. Estou aqui para ajudar você a conquistar seu imóvel.</p><div className="hero-actions"><ContactLink message="Olá, Diego! Gostaria de conversar sobre os imóveis disponíveis." className="button button-gold"><MessageCircle size={18}/> Fale comigo</ContactLink><a className="button button-outline" href="#empreendimento">Conheça o imóvel <ArrowDown size={17}/></a></div><div className="hero-proof"><ShieldCheck size={17}/><span>Atendimento próximo e orientação do início à entrega das chaves</span></div></div><div className="hero-visual"><div className="portrait-placeholder">{portraitImage ? <img className="managed-photo portrait-photo" src={portraitImage} alt="Diego Santos, corretor de imóveis"/> : <><div className="portrait-monogram">DS</div><span>INSIRA SUA FOTO PROFISSIONAL</span></>}</div><div className="portrait-caption"><strong>{site.name}</strong><span>{site.role} · CRECI {site.creci}</span></div><div className="hero-stamp"><BadgeCheck/><span>Atendimento<br/>personalizado</span></div></div><div className="hero-bottom"><span>{site.region}</span><span>01 — 03</span></div></section>
 
     <section className="intro-strip"><div><span className="eyebrow dark">MAIS QUE UM IMÓVEL</span><h2>Uma conquista que merece<br/><em>ser bem acompanhada.</em></h2></div><p>Da primeira conversa à realização do seu projeto, você conta com informação clara, atenção aos detalhes e acompanhamento em cada etapa.</p></section>
 
@@ -58,6 +58,6 @@ export default function Home() {
 
     <footer><a className="wordmark footer-mark" href="#inicio"><span className="mark">DS</span><span>DIEGO SANTOS<small>CONSULTORIA IMOBILIÁRIA</small></span></a><div><strong>{site.name}</strong><span>{site.role} · CRECI {site.creci}</span><span>{site.region}</span></div><small className="footer-legal">Vinculado a {site.agency} · CRECI {site.agencyCreci}<br/>Informações comerciais sujeitas à confirmação.</small><a className="back-top" href="#inicio">VOLTAR AO TOPO ↑</a></footer>
     <div className="mobile-bottom"><ContactLink message="Olá, Diego! Gostaria de informações sobre o imóvel em Surubim." className="button button-gold full"><MessageCircle size={18}/> Falar com Diego</ContactLink></div>
-    {gallery !== null && <div className="modal" role="dialog" aria-modal="true" aria-label="Galeria de imagens"><button className="modal-close" onClick={() => setGallery(null)} aria-label="Fechar"><X/></button><button className="modal-arrow" onClick={() => setGallery((gallery+3)%4)} aria-label="Imagem anterior"><ChevronLeft/></button><div className="modal-content"><span>IMAGEM {gallery+1} DE 4</span><h3>{["Fachada","Sala e ambientes","Cozinha","Quartos"][gallery]}</h3><p>Espaço reservado para inserir a fotografia real deste ambiente.</p></div><button className="modal-arrow" onClick={() => setGallery((gallery+1)%4)} aria-label="Próxima imagem"><ChevronRight/></button></div>}
+    {gallery !== null && <div className="modal" role="dialog" aria-modal="true" aria-label="Galeria de imagens"><button className="modal-close" onClick={() => setGallery(null)} aria-label="Fechar"><X/></button><button className="modal-arrow" onClick={() => setGallery((gallery+3)%4)} aria-label="Imagem anterior"><ChevronLeft/></button><div className="modal-content"><span>IMAGEM {gallery+1} DE {galleryImages.length || 4}</span>{galleryImages[gallery] && <img src={galleryImages[gallery].public_url} alt={galleryImages[gallery].title}/>}<h3>{galleryImages[gallery]?.title || ["Fachada","Sala e ambientes","Cozinha","Quartos"][gallery]}</h3>{!galleryImages[gallery] && <p>Espaço reservado para inserir a fotografia real deste ambiente.</p>}</div><button className="modal-arrow" onClick={() => setGallery((gallery+1)%4)} aria-label="Próxima imagem"><ChevronRight/></button></div>}
   </main>;
 }
