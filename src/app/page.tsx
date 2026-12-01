@@ -147,7 +147,7 @@ export default function HomePage() {
 
       <div className="app-bottom-bar"><WhatsApp message={messages.simulacao} className="app-bottom-button"><MessageCircle size={18} /> Consultar condições <ArrowRight size={17} /></WhatsApp></div>
 
-      {gallery !== null && [...galleryImages, ...tourRooms][gallery] && <div className="app-gallery-modal" role="dialog" aria-modal="true" aria-label="Foto do imóvel"><button className="app-gallery-close" onClick={() => setGallery(null)} aria-label="Fechar"><X /></button><button onClick={() => setGallery((gallery + galleryImages.length + tourRooms.length - 1) % (galleryImages.length + tourRooms.length))} aria-label="Foto anterior"><ChevronLeft /></button><img src={[...galleryImages, ...tourRooms][gallery].public_url} alt={[...galleryImages, ...tourRooms][gallery].title} /><button onClick={() => setGallery((gallery + 1) % (galleryImages.length + tourRooms.length))} aria-label="Próxima foto"><ChevronRight /></button></div>}
+      {gallery !== null && galleryImages[gallery] && <div className="app-gallery-modal" role="dialog" aria-modal="true" aria-label="Foto do imóvel"><button className="app-gallery-close" onClick={() => setGallery(null)} aria-label="Fechar">Fechar</button><img src={galleryImages[gallery].public_url} alt={galleryImages[gallery].title} /></div>}
     </main>
   );
 }
