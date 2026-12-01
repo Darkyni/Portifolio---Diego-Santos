@@ -23,6 +23,6 @@ export const site = {
 } as const;
 
 export function whatsappLink(message: string) {
-  const number = site.whatsapp.replace(/\\D/g, "");
+  const number = site.whatsapp.replace(/\D/g, "");
   return number ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : "";
 }
