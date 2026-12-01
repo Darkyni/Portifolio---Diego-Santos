@@ -498,3 +498,7 @@ body{background:#070a10;color:#edf2fa}
 .app-benefit-card p{margin:0!important;display:block!important;font-size:8px!important;line-height:1.6!important;color:#aab9cc}
 .app-benefits-disclaimer{display:block!important;margin:12px 0 4px!important;padding:10px 11px;border-left:2px solid #ff8a24;background:#141d2b;color:#aab8ca!important;font-size:8px!important;line-height:1.65!important}
 @media(min-width:520px){.app-benefits-grid{grid-template-columns:1fr 1fr}.app-benefit-entry{grid-column:1/-1}}
+
+
+/* AVISO DE AUDIO DO TOUR */
+.app-tour-muted-note{display:block;margin:8px 0 12px;color:#9eacc0;font-size:8px;line-height:1.6}
