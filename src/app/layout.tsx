@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Diego Santos | Corretor de Imóveis em Surubim-PE",
   description: "Conheça Diego Santos, corretor de imóveis em Surubim-PE. Veja oportunidades residenciais e fale diretamente pelo WhatsApp.",
   openGraph: {
+    images: [{ url: "/opengraph-image.svg", width: 1200, height: 630, alt: "Diego Santos — Corretor de Imóveis em Surubim" }],
     title: "Diego Santos | Seu próximo imóvel começa aqui",
     description: "Conheça empreendimentos em Surubim e região. Atendimento direto e acompanhamento em cada etapa.",
     type: "website",
