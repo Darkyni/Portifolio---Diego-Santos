@@ -19,7 +19,7 @@ function WhatsApp({ message, children, className = "" }: { message: string; chil
   return href ? <a className={className} href={href} target="_blank" rel="noreferrer">{children}</a> : <span className={className + " is-disabled"}>Configure seu WhatsApp</span>;
 }
 
-export default function Home() {
+export default function HomePage() {
   const [media, setMedia] = useState<SiteMedia[]>([]);
   const [tab, setTab] = useState<Tab>("imovel");
   const [expanded, setExpanded] = useState<string | null>("detalhes");
