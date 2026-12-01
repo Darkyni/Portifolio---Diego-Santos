@@ -16,7 +16,7 @@ export const site = {
     installment: "A partir de R$ 550/mês",
     program: "Minha Casa, Minha Vida",
     description: "Uma oportunidade para conquistar seu espaço, com orientação durante todas as etapas da compra.",
-    features: ["2 quartos", "Garagem", "Cisterna", "Imóvel murado", "Espaço para ampliação"],
+    features: ["Espaço para garagem", "Sala e cozinha integrados", "Banheiro com suíte reversível", "2 quartos", "Área de serviço", "Cisterna", "Terreno de 8 × 20 m", "Caixa-d’água de 500 litros sobre o banheiro"],
     distance: "Aproximadamente 10 minutos do centro de Surubim",
     conditions: "Valores, entrada, parcelas, subsídios e disponibilidade dependem de análise de crédito, enquadramento nos programas e confirmação das condições vigentes."
   }
