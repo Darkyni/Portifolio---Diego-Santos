@@ -88,7 +88,7 @@ export default function AdminMediaManager({ initialMedia }: { initialMedia: Medi
     <div className="media-heading"><div><h2>Biblioteca de imagens</h2><p>{items.length} arquivo(s) cadastrado(s)</p></div></div>
     {items.length === 0 ? <div className="media-empty">Sua biblioteca está vazia. Envie a primeira fotografia acima.</div> : <div className="media-grid">{items.map(item => <article className="media-card" key={item.id}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={item.public_url} alt={item.title}/>
+      {item.section === "tour_video" ? <video src={item.public_url} muted playsInline controls preload="metadata" /> : <img src={item.public_url} alt={item.title}/>}
       <div className="media-card-info"><strong>{item.title}</strong><span>{sections.find(s => s.value === item.section)?.label || item.section}</span><small>{item.published ? "Publicado" : "Oculto"}</small></div>
       <div className="media-card-actions"><button onClick={() => toggle(item)} title={item.published ? "Ocultar" : "Publicar"}>{item.published ? <EyeOff/> : <Eye/>}<span className="sr-only">{item.published ? "Ocultar" : "Publicar"}</span></button><button onClick={() => remove(item)} title="Excluir"><Trash2/><span className="sr-only">Excluir</span></button></div>
     </article>)}</div>}
