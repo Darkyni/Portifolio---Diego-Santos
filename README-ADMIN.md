@@ -12,7 +12,8 @@ Os limites do plano gratuito podem mudar. No momento, o Supabase Free inclui 1 G
 
 1. Crie um projeto em https://supabase.com/dashboard.
 2. No SQL Editor, execute todo o conteúdo de supabase/schema.sql.
-3. Em Authentication > Users, crie manualmente seu usuário administrador com seu e-mail e uma senha forte. Não habilite cadastro público no site.
+3. Em Authentication > Settings, desative os novos cadastros (Disable signups). O painel não tem rota de cadastro; mantenha a criação de usuários restrita ao Dashboard.
+4. Em Authentication > Users, crie manualmente seu usuário administrador com seu e-mail e uma senha forte.
 4. Depois de criar o usuário, volte ao SQL Editor e execute o comando abaixo, substituindo pelo e-mail exato usado no cadastro:
    UPDATE auth.users
    SET raw_app_meta_data = COALESCE(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
